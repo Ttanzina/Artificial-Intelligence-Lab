@@ -1,0 +1,33 @@
+% ------------------------------
+% Max and Min
+% ------------------------------
+find_max(X, Y, X) :- X >= Y, !.
+find_max(X, Y, Y) :- X < Y.
+find_min(X, Y, X) :- X =< Y, !.
+find_min(X, Y, Y) :- X > Y.
+% ------------------------------
+% Series and Parallel Resistance
+% ------------------------------
+series(R1, R2, Re) :- Re is R1 + R2.
+parallel(R1, R2, Re) :- Re is (R1 * R2) / (R1 + R2).
+% ------------------------------
+% Line orientation (Geometry)
+% ------------------------------
+vertical(seg(point(X,_), point(X,_))).
+horizontal(seg(point(_,Y), point(_,Y))).
+oblique(seg(point(X1,Y1), point(X2,Y2))) :- X1 \== X2, Y1 \== Y2.
+Query:
+ % Max & Min
+ find_max(10, 20, Max),
+ write('Max of 10 and 20: '), write(Max), nl,
+ find_min(10, 20, Min),
+ write('Min of 10 and 20: '), write(Min), nl,
+% Series & Parallel Resistance
+ series(10, 20, Rs),
+ write('Series resistance of 10 and 20: '), write(Rs), nl,
+ parallel(10, 20, Rp),
+ write('Parallel resistance of 10 and 20: '), write(Rp), nl,
+ % Line orientation
+ (vertical(seg(point(2,1), point(2,5))) -> write('Line is vertical'), nl ; true),
+ (horizontal(seg(point(1,3), point(4,3))) -> write('Line is horizontal'), nl ; true),
+ (oblique(seg(point(1,1), point(4,5))) -> write('Line is oblique'), nl ; true

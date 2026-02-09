@@ -1,0 +1,21 @@
+% Tower of Hanoi Problem
+% move(NumberOfDisks, From, To, Using)
+% Base case: move one disk
+move(1, X, Y, _) :-
+ write('Move top disk from '),
+ write(X),
+ write(' to '),
+ write(Y), nl.
+% Recursive case
+move(N, X, Y, Z) :-
+ N > 1,
+ M is N - 1,
+ move(M, X, Z, Y), % move N-1 disks to auxiliary peg
+ move(1, X, Y, _), % move the largest disk to destination
+ move(M, Z, Y, X). % move N-1 disks from auxiliary to destination
+% Initialization for OneCompiler/Standard Prolog
+:- initialization(main).
+main :-
+ write('Tower of Hanoi Solution for 3 disks:'), nl,
+ move(4, left, right, middle),
+ halt.

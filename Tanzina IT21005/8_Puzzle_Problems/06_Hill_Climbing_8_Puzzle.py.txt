@@ -1,0 +1,64 @@
+N = 3
+# moves: left, right, up, down
+row = [0, 0, -1, 1]
+col = [-1, 1, 0, 0]
+def is_valid(x, y):
+ return 0 <= x < N and 0 <= y < N
+def is_goal(board):
+ goal = [[1, 2, 3], [4, 5, 6], [7, 8, 0]]
+ return board == goal
+def manhattan(board):
+ h = 0
+ for i in range(N):
+ for j in range(N):
+ val = board[i][j]
+ if val != 0:
+ # Goal position calculate kora
+ gr = (val - 1) // N
+ gc = (val - 1) % N
+ h += abs(i - gr) + abs(j - gc)
+ return h
+def get_neighbors(board, bx, by):
+ neighbors = []
+ for i in range(4):
+ nx, ny = bx + row[i], by + col[i]
+ if is_valid(nx, ny):
+ new_board = [r[:] for r in board]
+ new_board[bx][by], new_board[nx][ny] = new_board[nx][ny], new_board[bx][by]
+ neighbors.append((new_board, nx, ny))
+ return neighbors
+def hill_climbing(start_board, x, y):
+ current_board = start_board
+ cx, cy = x, y
+ current_h = manhattan(current_board)
+
+ step = 0
+ while True:
+ print(f"Step {step}: Current Manhattan Distance = {current_h}")
+
+ if is_goal(current_board):
+ print("Goal reached!")
+ return
+ neighbors = get_neighbors(current_board, cx, cy)
+ best_neighbor = None
+ best_h = float('inf')
+ # Sob neighbour-er moddhe sobcheye bhalo (min h) ta khuji
+ for nb, nx, ny in neighbors:
+ h = manhattan(nb)
+ if h < best_h:
+ best_h = h
+ best_neighbor = (nb, nx, ny)
+ # Jodi bhalo kono neighbor na paowa jay (Local Maxima/Minima)
+if best_h >= current_h:
+ print("Stuck in local minima. Cannot improve further.")
+ break
+
+ # Move to the best neighbor
+ current_board, cx, cy = best_neighbor
+ current_h = best_h
+ step += 1
+# Driver Code
+start_board = [[1, 2, 3],
+ [4, 5, 6],
+ [7, 0, 8]]
+hill_climbing(start_board, 2, 1)
